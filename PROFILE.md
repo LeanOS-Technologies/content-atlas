@@ -34,7 +34,7 @@ Given a requirement and context, the worker uses AI judgment within the declared
 | Existing pieces | the requester's content as described; requester | placed into atlas values with a recorded basis |
 | Request (`request.json`, `filter.json`) | worker-owned snapshot of the interpreted request | kept in the artifact |
 | Possibilities (`possibilities.json`) | worker-owned result: program enumeration plus composed routes | canonical for the artifact |
-| `possibilities.xlsx`, `summary.md` | deterministic exports of `possibilities.json` | summary on every result write; workbook by default or once at final export |
+| `possibilities.html`, `possibilities.xlsx`, `summary.md` | deterministic exports of `possibilities.json` | interactive HTML and summary on every result write; workbook by default or once at final export; HTML opens at final delivery |
 | Routes (`routes.json`) | worker-composed routes | checked into the Routes sheet |
 
 ### Atlas layers
@@ -51,7 +51,7 @@ The atlas is the same for every product. Five verticals, each reading only the o
 space ──> fit maps (7 source, 4 derived) ──> recipes ──> content units ──> transformations
 ```
 
-JSON is the source: every layer reads and writes JSON only. xlsx and md are rendered from the JSON for people to read; `make check` fails if any of them differs from its JSON. Edits made in an xlsx are overwritten on the next render.
+JSON is the source: every layer reads and writes JSON only. Result HTML, xlsx and md are rendered from the JSON for people to read; `make check` fails if any of them differs from its JSON. Edits made in an xlsx are overwritten on the next render.
 
 | Step | Reads | Builds |
 |---|---|---|
@@ -111,7 +111,7 @@ content-atlas/
     outputs.md          the files in artifacts/<name>/ and every sheet in them
     run-anatomy.md      the three example requests traced step by step, with the numbers of their runs
     examples/           b2b-decision.resolve.json, existing-b2b.map.json, owned-secondary.filter.json
-  artifacts/<name>/     request.json or filter.json, possibilities.json, possibilities.xlsx, summary.md, routes.json, work-result.md
+  artifacts/<name>/     request.json or filter.json, possibilities.json, possibilities.html, possibilities.xlsx, summary.md, routes.json, work-result.md
   tools/
     models.py           the models and their spreadsheet layout
     atlas.py            reads models and JSON tables into tables
@@ -126,6 +126,10 @@ content-atlas/
     assignments.py      verdict: each content unit's Recipe against that recipe (fit rule shared with audit)
     audit.py            verdict: inventory and audit steps 1-8 (+ audit.json)
     possibilities.py    resolve, map, check, filter: contracts/inputs.md in, contracts/outputs.md out
+    result_html.py      saved possibilities JSON -> self-contained interactive HTML; no schema changes
+    result.html         reader-view structure, with embedded data, styles and script
+    result.css          responsive reader-view presentation
+    result.js           pieces, filters, supporting details, connection navigation, routes and summary
 ```
 
 ### Transformations and dependencies
@@ -141,7 +145,7 @@ Three skills because the inputs and obligations differ: a requirement, an invent
 ### Decisions, effects and feedback
 
 - **Decisions:** anchors; placement of each existing piece; which routes to compose and why; translation of a focus into filter params.
-- **Effects:** writes inside `artifacts/<name>/` only. No external actions.
+- **Effects:** writes inside `artifacts/<name>/` only; requests the local browser for the final HTML result. No remote actions.
 - **Feedback:** a route finding owned by the composition → corrected in `routes.json` and rechecked; a finding owned by the atlas (missing value, fit or transformation) → model gap, handoff to the atlas owner; a wrong placement → corrected in the request and the map rerun.
 - **Mechanism:** programs guarantee that every returned value is an atlas value, that the enumeration follows the declared link rules, that every composed step's pairs and every link are checked, and that filters apply exactly their params. The worker's judgments (anchors, placement, route selection, Why) are specialist evaluations, labelled as such in `work-result.md`.
 
@@ -197,7 +201,7 @@ Carrier: the requester's words and files; the worker writes the structured reque
 | Output | Meaning / authority | Produced when / consumer | Acceptance reference |
 | --- | --- | --- | --- |
 | `possibilities.json` | canonical result | every skill / planner, AI | [contracts/outputs.md](contracts/outputs.md); I1–I8 |
-| `possibilities.xlsx`, `summary.md` | exports of `possibilities.json` | every skill / people | C3 |
+| `possibilities.html`, `possibilities.xlsx`, `summary.md` | exports of `possibilities.json` | every skill / people | C3 |
 | `request.json` / `filter.json`, `routes.json` | request snapshot, composed routes | every skill | C2 |
 | `work-result.md` | request state and evidence references | all / requester | [AGENTS.md › Result](AGENTS.md#result) |
 | `handoff.md` | model gaps for the atlas owner | when needed / atlas owner | Locator, finding, requested action, effect |
@@ -222,6 +226,7 @@ Composition: one skill per request; filter-possibilities runs after one of the o
 | --- | --- | --- | --- | --- |
 | enumeration, placement check, route check, filter | `tools/possibilities.py resolve|map|check|filter` (also `make resolve|map|check-routes|filter`) | Python 3.10+; openpyxl for the default workbook output; `--no-xlsx` uses the standard library | request → `artifacts/<name>/` | writes the artifact folder; `check` exits 1 when a route has findings |
 | final workbook | `python tools/possibilities.py export-xlsx RESULT` (also `make export-xlsx RESULT=...`) | Python 3.10+, openpyxl | saved result JSON → workbook and updated summary | canonical JSON, routes and model unchanged |
+| readable result and browser opening | `python tools/possibilities.py export-html RESULT --open` (also `make export-html RESULT=...`) | Python 3.10+ standard library; host browser for opening | saved JSON → self-contained HTML with pieces, details, connections, routes and summary | preserves JSON, routes and workbook; reports unavailable browser with the file path; opens only at final delivery |
 | model consistency | `python tools/check.py derived` | Python 3.10+ standard library | model → findings | none; exit 1 when the model is out of date |
 | model build (atlas owner) | `make build`: derive, render, check; about 40 seconds | Python 3.10+, openpyxl | model JSON → views, xlsx, md, specs | writes `knowledge/model/`; not run by a request |
 | model verdicts (atlas owner) | `make verify`: schema, reference, coherence, assignments, audit; about 1 second | Python 3.10+ standard library | model → reports | none |
@@ -247,3 +252,11 @@ Required acceptance by deliverable: [INVARIANTS.md](INVARIANTS.md) › C7.
 - **Consumers may rely on:** every value is an atlas value with its ID; steps and links follow the declared rules; every route is checked and its findings shown; filters apply exactly their params.
 - **Material limits:** routes and their Why are the worker's judgment, not observed effectiveness; the result shows what is possible, not what to do.
 - **Adjacent owner action:** model gaps go to the atlas owner through `handoff.md`.
+
+## Product-owned reader assets
+
+The result renderer packages `tools/result_html.py`, `result.html`, `result.css`, `result.js` and the complete `tools/reader-assets/` token/font/licence bundle. The HTML embeds required assets and canonical data. Start with reader knowledge, inspect pieces and conditions, follow routes, or compare up to three pieces; comparison is a temporary reading aid and never a saved production decision. Final opening follows the existing export-html delivery command.
+
+## Two HTML views
+
+`python3 tools/model_view.py` (`make view`) generates the tool guide from the saved model. It uses the same packaged design tokens, fonts and controls as the produced-result reader and performs no venture/atlas run. The result generator remains the final-delivery reader. Package the complete local tools/assets bundle, including `reader_support.py`, `tool.css`, `tool.js` and the model-view helper scripts.

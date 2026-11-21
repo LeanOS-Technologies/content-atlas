@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content possibilities · Content Atlas</title>
+  <style>/* RESULT_CSS */</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to possibilities</a>
+  <header class="masthead">
+    <span class="wordmark">Content Atlas<span aria-hidden="true">.</span></span>
+    <nav aria-label="Result files"><button class="quiet" type="button" id="theme">Switch to dark</button><!-- WORKBOOK --><a href="possibilities.json">JSON</a></nav>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <p class="eyebrow" id="result-name"></p>
+      <h1>What could you make?</h1>
+      <p class="lead">Start with what your reader knows. Explore the pieces that could help them, see what each needs and compare your options.</p>
+      <p class="counts" id="counts"></p>
+    </div>
+    <details class="brief"><summary>Your brief</summary><div id="brief"></div></details>
+    <nav class="views" aria-label="Explore result">
+      <button type="button" data-view="start" aria-current="page">Start here</button>
+      <button type="button" data-view="pieces">All pieces</button>
+      <button type="button" data-view="routes">Routes <span id="route-count"></span></button>
+      <button type="button" data-view="compare">Compare <span id="compare-count">0</span></button>
+      <button type="button" data-view="summary">Summary</button>
+    </nav>
+    <section id="view-start" aria-label="Start exploring">
+      <div class="section-intro"><h2>Where is your reader starting?</h2><p>The same idea needs a different form when someone is discovering a problem, comparing approaches or deciding. Choose a starting point to see the possibilities in this result.</p></div>
+      <div class="entry-grid" id="reader-starts"></div>
+      <div class="next-panel"><div><h2>Think in connected pieces</h2><p>A first explanation can lead to a deeper look, a demonstration or a conversation. Explore the composed routes and inspect why their steps could work together.</p></div><a class="entry-action" href="#view=routes" data-view="routes">View composed routes</a></div>
+      <p class="note">These are possibilities, not a production schedule or a prediction of results. You decide what to develop.</p>
+    </section>
+    <section id="view-compare" aria-label="Compare possibilities" hidden><div class="section-intro"><h2>What changes between these options?</h2><p>Keep up to three pieces as you explore. Compare what they need, where they work and the risks before deciding.</p></div><div id="comparison" class="entry-grid"></div></section>
+    <section id="view-pieces" aria-label="Content pieces" hidden>
+      <form id="filters" role="search" aria-label="Find content pieces">
+        <div class="filter-top"><label class="search">Find a possibility<input id="search" type="search" placeholder="Try a subject, format or channel…" autocomplete="off"></label>
+        <button class="quiet" type="reset">Clear filters</button></div>
+        <details class="filter-options"><summary>Filter by audience, reader state or format</summary>
+        <div class="filter-row"><label>Audience<select id="audience"><option value="">All audiences</option></select></label><label>Reader state<select id="state"><option value="">All reader states</option></select></label><label>Format<select id="format"><option value="">All formats</option></select></label></div>
+        <details class="more-filters"><summary>Channel and placement</summary><div class="filter-row"><label>Channel<select id="channel"><option value="">All channels</option></select></label><label>Placement<select id="placement"><option value="">All placements</option></select></label></div></details>
+        </details>
+      </form>
+      <p class="result-status" id="result-status" role="status"></p>
+      <div class="workspace">
+        <section class="piece-list" aria-label="Matching possibilities"><div id="pieces"></div><div class="pagination" id="pagination"></div></section>
+        <article class="piece-detail" id="piece-detail" aria-label="Selected content piece"></article>
+      </div>
+    </section>
+    <section id="view-routes" aria-label="Routes" hidden>
+      <div class="section-intro"><h2>How pieces could work together</h2><p>These are composed possibilities. Open a step to inspect the piece; open the reasoning to understand the route.</p></div>
+      <div id="routes"></div>
+    </section>
+    <section id="view-summary" aria-label="Summary" hidden>
+      <div class="section-intro"><h2>Your result at a glance</h2><p id="summary-counts"></p></div>
+      <div id="findings"></div>
+      <details class="data-inspector"><summary>Inspect the underlying tables</summary>
+        <label>Table<select id="sheet-choice"></select></label><p id="sheet-description"></p><div id="sheet-data"></div><div class="pagination" id="sheet-pagination"></div>
+      </details>
+    </section>
+    <noscript><p>This interactive view needs JavaScript. The JSON and spreadsheet remain available above.</p></noscript>
+  </main>
+  <footer>Content Atlas · Possibilities and checks from this result. Route reasoning is a judgment, not measured effectiveness.<!-- FONT_LICENSES --></footer>
+  <script id="result-data" type="application/json"><!-- RESULT_DATA --></script>
+  <script>/* RESULT_JS */</script>
+</body>
+</html>

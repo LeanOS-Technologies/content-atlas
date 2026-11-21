@@ -5,10 +5,11 @@
     python tools/possibilities.py check DIR              check DIR/routes.json (composed routes) and add them to DIR's result
     python tools/possibilities.py filter DIR PARAMS.json narrow DIR's result by params into a new artifact
     python tools/possibilities.py export-xlsx DIR        render a finished result's workbook without recomputing it
+    python tools/possibilities.py export-html DIR --open render and open a finished result for exploration
 
-Each writes artifacts/<name>/ (or --out): possibilities.json, possibilities.xlsx, summary.md, and keeps the request.
-Use --no-xlsx for intermediate operations: JSON and summary are written, and any previous workbook is removed.
-export-xlsx writes only the workbook and summary from the saved JSON. The default output is unchanged.
+Each writes artifacts/<name>/ (or --out): possibilities.json, possibilities.html, possibilities.xlsx, summary.md, and keeps the request.
+Use --no-xlsx for intermediate operations: JSON, HTML and summary are written, and any previous workbook is removed.
+Exports read the saved JSON without recomputing possibilities. --open requests the local browser for the final HTML.
 Nothing is ranked. resolve and map never cut by channel, ownership, format, track or grade; only filter does.
 """
 import argparse
@@ -400,7 +401,7 @@ def summary(doc, *, xlsx=True):
             "possibilities.json (the same sheets under `sheets`, for further processing)." if xlsx else
             "possibilities.json (every sheet under `sheets`, for further processing). "
             "Render a workbook when needed with `python tools/possibilities.py export-xlsx <result-folder>`.")
-    out = [f"# {doc['name']}", "", "Possibilities for this request. Data: " + data, "", "## Request", ""]
+    out = [f"# {doc['name']}", "", "Possibilities for this request. Explore: [possibilities.html](possibilities.html). Data: " + data, "", "## Request", ""]
     out += [f"- {k}: {json.dumps(v, ensure_ascii=False) if not isinstance(v, str) else v}" for k, v in req.items()]
     if doc["request"].get("pieces"):
         out.append(f"- pieces: {len(doc['request']['pieces'])} existing pieces")
@@ -437,6 +438,8 @@ def write_xlsx(doc, out_dir):
 
 
 def write(doc, out_dir, request_file=None, *, xlsx=True):
+    import result_html
+
     out_dir.mkdir(parents=True, exist_ok=True)
     if request_file and Path(request_file).resolve() != (out_dir / "request.json").resolve():
         shutil.copy(request_file, out_dir / "request.json")
@@ -445,19 +448,43 @@ def write(doc, out_dir, request_file=None, *, xlsx=True):
         write_xlsx(doc, out_dir)
     else:
         (out_dir / "possibilities.xlsx").unlink(missing_ok=True)
+    result_html.write(doc, out_dir, workbook=xlsx)
     (out_dir / "summary.md").write_text(summary(doc, xlsx=xlsx))
+
+
+def open_html(path):
+    """Ask the host browser to open an exported file; report unavailable hosts honestly."""
+    import os
+    import subprocess
+    import webbrowser
+
+    path = path.resolve()
+    try:
+        # WSL's opener bridges the Linux artifact to the user's Windows browser.
+        opener = shutil.which("wslview") if os.environ.get("WSL_DISTRO_NAME") else None
+        if opener:
+            opened = subprocess.run([opener, str(path)], capture_output=True, timeout=15).returncode == 0
+        else:
+            opened = webbrowser.open(path.as_uri(), new=2)
+    except (OSError, subprocess.TimeoutExpired, webbrowser.Error):
+        opened = False
+    print(f"Browser open requested: {path}" if opened else f"Browser unavailable; open this result: {path}")
+    return opened
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("op", choices=["resolve", "map", "check", "filter", "export-xlsx"])
+    ap.add_argument("op", choices=["resolve", "map", "check", "filter", "export-xlsx", "export-html"])
     ap.add_argument("target")
     ap.add_argument("params", nargs="?")
     ap.add_argument("--out")
-    ap.add_argument("--no-xlsx", action="store_true", help="write JSON and summary only; remove any previous workbook")
+    ap.add_argument("--no-xlsx", action="store_true", help="write JSON, HTML and summary; remove any previous workbook")
+    ap.add_argument("--open", action="store_true", help="open the finished HTML in the local browser (export-html only)")
     a = ap.parse_args(argv)
-    if a.op == "export-xlsx" and (a.no_xlsx or a.out):
-        ap.error("export-xlsx writes into its result folder; --no-xlsx and --out do not apply")
+    if a.op in ("export-xlsx", "export-html") and (a.no_xlsx or a.out):
+        ap.error(f"{a.op} writes into its result folder; --no-xlsx and --out do not apply")
+    if a.open and a.op != "export-html":
+        ap.error("--open applies to export-html; open once after final checks")
     if a.op in ("resolve", "map"):
         request = json.loads(Path(a.target).read_text())
         doc = resolve(request) if a.op == "resolve" else map_existing(request)
@@ -472,10 +499,23 @@ def main(argv=None):
         print(f"routes: {len({r['Route ID'] for r in rows})}, {'all OK' if ok else 'with findings'}")
         return 0 if ok else 1
     elif a.op == "export-xlsx":
+        import result_html
+
         out = Path(a.target)
         doc = json.loads((out / "possibilities.json").read_text())
         write_xlsx(doc, out)
+        result_html.write(doc, out, workbook=True)
         (out / "summary.md").write_text(summary(doc))
+    elif a.op == "export-html":
+        import result_html
+
+        out = Path(a.target)
+        doc = json.loads((out / "possibilities.json").read_text())
+        workbook = (out / "possibilities.xlsx").exists()
+        path = result_html.write(doc, out, workbook=workbook)
+        (out / "summary.md").write_text(summary(doc, xlsx=workbook))
+        if a.open and not open_html(path):
+            return 1
     else:
         src = Path(a.target)
         params = json.loads(Path(a.params).read_text())

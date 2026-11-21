@@ -130,11 +130,11 @@ Notation: `D` = `artifacts/<name>/`; `T` = scratch outside the repository; `U` =
 
 ### C3 Canonical sources and derived representations
 
-**Property.** `possibilities.json` is canonical; `summary.md` is regenerated with every result write. By default `possibilities.xlsx` is regenerated too. Intermediate operations may use `--no-xlsx`, removing any previous workbook so that no stale export is presented. `export-xlsx` renders the final saved JSON without changing it.
+**Property.** `possibilities.json` is canonical; `summary.md` and self-contained `possibilities.html` are regenerated with every result write. By default `possibilities.xlsx` is regenerated too. Intermediate operations may use `--no-xlsx`, removing any previous workbook so that no stale export is presented. `export-xlsx` renders the final saved JSON without changing it. `export-html` refreshes the readable result and summary without changing JSON, routes or an existing workbook; `--open` requests the host browser at final delivery.
 
-**Violation signature.** xlsx or summary disagreeing with the json; a hand edit to the xlsx.
+**Violation signature.** HTML, xlsx or summary disagreeing with the JSON; a hand edit to an export; inventing missing supporting details or hiding route findings; reporting a browser open that failed.
 
-**Verification.** Default operations rewrite all three; rerunning `check` on an unchanged artifact reproduces them. JSON-only operations retain the same JSON and findings, write an accurate summary and leave no workbook. Exporting afterward preserves the canonical JSON and renders its sheets.
+**Verification.** Default operations rewrite the JSON and its three exports; rerunning `check` on an unchanged artifact reproduces them. Intermediate operations retain the same JSON and findings, write accurate HTML and summary and leave no workbook. Check selected pieces, support, connection navigation, route findings and summary against the saved JSON in a browser, including phone widths; preserve source bytes during export. Exporting afterward preserves the canonical JSON and renders its sheets.
 
 ### C4 Supported claims and declared epistemic status
 
@@ -154,7 +154,7 @@ Notation: `D` = `artifacts/<name>/`; `T` = scratch outside the repository; `U` =
 
 ### C6 Authorised and confirmed effects
 
-**Property.** No external effects; execution stays within `D` and `T`.
+**Property.** Artifact writes stay within `D` and `T`; final delivery may ask the host browser to open that result. No remote effects. An unavailable opener leaves the HTML usable and is reported with its path.
 
 **Verification.** Same as C1.
 

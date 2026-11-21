@@ -21,8 +21,8 @@ The pieces as the requester gives them: names, links, descriptions, who receives
 | 4. Read the findings | AI | An unknown value is corrected when the placement was wrong, or reported as a model gap when the atlas lacks it. An unmarked pair is kept: it is a finding about the piece (for example a case study on the blog at Unaware). |
 | 5. Compose routes | AI | Routes that connect pieces already held, and from each piece to the next state using what it can become (knowledge/route-composition.md), into routes.json. |
 | 6. Check | program | `python tools/possibilities.py check artifacts/<name> --no-xlsx`. |
-| 7. Export | program | When this is the final result, run `python tools/possibilities.py export-xlsx artifacts/<name>` once, after the final route check. If a requested focus will be filtered next, defer workbook rendering to the final filtered result. The JSON, checked routes and findings are unchanged. |
-| 8. Report | AI | work-result.md: placement with findings, coverage gaps (audience × state with nothing), routes from what exists, model gaps. |
+| 7. Export | program | When this is the final result, run `python tools/possibilities.py export-xlsx artifacts/<name>` once, after the final route check. If a requested focus will be filtered next, defer workbook rendering to the final filtered result. Then run `python tools/possibilities.py export-html artifacts/<name> --open` for the final delivery to open its interactive result. Defer opening when filtering follows; open the final filtered result once. The JSON, checked routes and findings are unchanged. If the host cannot open a browser, give the exported HTML link and report that limit. |
+| 8. Report | AI | work-result.md and a link to `possibilities.html`: placement with findings, coverage gaps (audience × state with nothing), routes from what exists, model gaps. |
 
 ## Acceptance
 

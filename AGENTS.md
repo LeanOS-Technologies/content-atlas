@@ -39,8 +39,8 @@ Executor: the routed skill. Its SKILL.md owns the method.
 - **resolve-possibilities:** anchors → `possibilities.py resolve` → routes composed over Steps and Links (knowledge/route-composition.md) → `possibilities.py check`.
 - **map-existing-content:** placements with basis (knowledge/placement.md) → `possibilities.py map` → routes from the pieces → `possibilities.py check`.
 - **filter-possibilities:** params (knowledge/requirement-mapping.md) → `possibilities.py filter`.
-- **Exports:** use `--no-xlsx` while resolving, composing, checking or filtering intermediate results; finish with `possibilities.py export-xlsx` once the final routes and focus are settled. CLI commands retain their existing workbook output by default. JSON-only operations remove any previous workbook; the final export uses the saved JSON without recomputing possibilities.
-- **Output:** `possibilities.json` with its xlsx and summary; `contracts/outputs.md`.
+- **Exports:** use `--no-xlsx` while resolving, composing, checking or filtering intermediate results; finish with `possibilities.py export-xlsx` once the final routes and focus are settled. CLI commands retain their existing workbook output by default. Intermediate operations also refresh the HTML view and remove any previous workbook. After the final workbook export, run `possibilities.py export-html RESULT --open` to open the readable result; exports use the saved JSON without recomputing possibilities.
+- **Output:** `possibilities.json` with its interactive HTML, xlsx and summary; `contracts/outputs.md`.
 - **Acceptance:** INVARIANTS › C7 for the deliverable.
 
 ### 4. Verify and correct
@@ -60,7 +60,8 @@ Executor: the routed skill. Its SKILL.md owns the method.
 ### 5. Deliver
 
 - Write `work-result.md` in the artifact folder. Create `handoff.md` when the request meets a model gap.
-- Return the artifact folder, the summary's key counts, the routes and their findings, and the unresolved gaps.
+- The routed skill's final export opens `possibilities.html` with `python tools/possibilities.py export-html RESULT --open`. Return the already opened result without opening it again. If the host cannot open a browser, retain the exported file and give its exact link; do not claim it opened. Open once at final delivery, not during intermediate checks.
+- Return the HTML link, artifact folder, the summary's key counts, the routes and their findings, and the unresolved gaps.
 
 ## Delivery
 
@@ -86,7 +87,7 @@ Requested outcome: possibilities (resolve | map | filter)
 ## Deliverables
 
 artifacts/{name}/possibilities.json — canonical result
-artifacts/{name}/possibilities.xlsx, summary.md — exports
+artifacts/{name}/possibilities.html, possibilities.xlsx, summary.md — exports
 
 ## Acceptance
 

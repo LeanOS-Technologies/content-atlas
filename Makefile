@@ -1,4 +1,4 @@
-# Content Atlas. JSON is the source; xlsx and md are outputs rendered from it.
+# Content Atlas. JSON is the source; HTML, xlsx and md are outputs rendered from it.
 # Run `make` to list the targets.
 
 PY ?= python3
@@ -6,7 +6,7 @@ L  := tools
 RESULT_FLAGS ?=
 
 .DEFAULT_GOAL := help
-.PHONY: help build derive derive-place derive-fit-maps derive-recipes derive-transformations derive-template render render-xlsx render-md check check-derived check-xlsx check-md verify schema reference coherence assignments audit audit-all resolve map check-routes filter export-xlsx clean
+.PHONY: help build derive derive-place derive-fit-maps derive-recipes derive-transformations derive-template render render-xlsx render-md check check-derived check-xlsx check-md verify schema reference coherence assignments audit audit-all resolve map check-routes filter export-xlsx export-html view clean
 
 help: ## list the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -74,5 +74,11 @@ filter: ## narrow RESULT by PARAMS into a new artifact
 export-xlsx: ## render RESULT's workbook from saved JSON, without recomputing possibilities
 	$(PY) $(L)/possibilities.py export-xlsx $(RESULT)
 
+export-html: ## render and open RESULT’s interactive HTML from its saved JSON
+	$(PY) $(L)/possibilities.py export-html $(RESULT) --open
+
 clean: ## remove Python caches
 	rm -rf $(L)/__pycache__ $(L)/__pycache__
+
+view: ## render the tool guide from saved models, without deriving or running an atlas request
+	$(PY) $(L)/model_view.py

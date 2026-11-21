@@ -8,12 +8,13 @@ Every result is possibilities: what the atlas holds for the request, with the ro
 |---|---|---|
 | request.json (or filter.json) | anyone | the request as run |
 | possibilities.json | AI, further processing | the request and every sheet below under `sheets`: name, description, columns, rows |
+| possibilities.html | people | self-contained, offline interactive result: content pieces, audience, reader state, format, channel, placement, supporting details, connections, checked routes and summary; all tables remain inspectable |
 | possibilities.xlsx | people | one tab per sheet, styled like the atlas workbooks |
 | summary.md | anyone, first | the request, rows per sheet, route findings, placement and request check; no data |
 | routes.json | the worker | the composed routes, before they are checked; after a filter, the routes whose every step stays |
 | work-result.md | requester | state, deliverables, acceptance with evidence, decisions, unresolved work (AGENTS.md › Result) |
 
-All existing commands retain workbook output by default. For intermediate runs, `--no-xlsx` writes the same canonical JSON and findings plus its summary, and removes any earlier workbook. Finish with `python tools/possibilities.py export-xlsx <result-folder>` to render the final workbook and refresh the summary without rerunning enumeration or route checks. The normal skill delivery still includes the final workbook.
+All existing commands retain workbook output by default. For intermediate runs, `--no-xlsx` writes the same canonical JSON and findings plus its summary, and removes any earlier workbook. Finish with `python tools/possibilities.py export-xlsx <result-folder>` to render the final workbook and refresh the summary without rerunning enumeration or route checks. The normal skill delivery includes the final workbook and HTML. Every result write refreshes the HTML, including `--no-xlsx` operations. At final delivery run `python tools/possibilities.py export-html <result-folder> --open`; this uses the saved JSON without changing its structure or bytes, routes or an existing workbook. The HTML embeds its data and needs no server or network. Search and filters change only what the reader sees, never the artifact. An unavailable browser is reported with the usable file path.
 
 ## Sheets
 
