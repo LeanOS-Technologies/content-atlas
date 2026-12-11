@@ -149,8 +149,8 @@ Run `python3 tools/model_view.py`; the guide is `view/index.html`. It reads the 
 ---
 
 <p align="center">
-  [input: Bella's closing line on what the full LeanOS system does next]<br>
-  <a href="[input: LeanOS founding tier URL]?src=atlas-readme">LeanOS founding tier</a>
+  Put your own AI to work across the business.<br>
+  <a href="https://www.leanos.tech/#pricing?src=atlas-readme">LeanOS founding tier</a>
 </p>
 
 <p align="center">
