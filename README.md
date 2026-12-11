@@ -12,18 +12,20 @@ Install the atlas:
 git clone https://github.com/LeanOS-Technologies/content-atlas.git && cd content-atlas && python3 -m pip install openpyxl
 ```
 
-Then ask your agent for the first result:
+Ask your agent for the first result:
 
 ```sh
 claude "Read AGENTS.md. Our buyers are comparing us with two competitors. What content could help them decide?"
 ```
 
-Your agent explains the content possibilities and writes them, with their checked routes, to `artifacts/<name>/`. With Codex, run the same request with `codex`; in Cursor, paste it into the agent chat. You need Python 3.10 or later.
+**Example output:** [input: which run to show — screenshot of its HTML result, linked to the full result]
+
+---
+
+Your agent explains the content possibilities, writes them with their checked routes to `artifacts/<name>/` and opens the HTML result. With Codex, run the same request with `codex`; in Cursor, paste it into the agent chat. You need Python 3.10 or later.
 
 > [!TIP]
 > **Delete this README after cloning.** It is the GitHub marketing page, not part of the Content Atlas model. Your agent starts at [AGENTS.md](AGENTS.md); [PROFILE.md](PROFILE.md) explains the capability. Keep [LICENSE](LICENSE).
-
----
 
 ## Give your AI the field. Keep the decision.
 
@@ -127,7 +129,7 @@ JSON-only operations use Python's standard library; the workbook needs `openpyxl
 <details>
 <summary><strong>Open the readable HTML result</strong></summary>
 
-After final checks:
+Your agent opens it at the end of the first run. To rebuild it later:
 
 ```sh
 python3 tools/possibilities.py export-html artifacts/<name> --open
@@ -145,6 +147,11 @@ Run `python3 tools/model_view.py`; the guide is `view/index.html`. It reads the 
 </details>
 
 ---
+
+<p align="center">
+  [input: Bella's closing line on what the full LeanOS system does next]<br>
+  <a href="[input: LeanOS founding tier URL]?src=atlas-readme">LeanOS founding tier</a>
+</p>
 
 <p align="center">
   <strong>The whole atlas. Free under MIT.</strong><br>
