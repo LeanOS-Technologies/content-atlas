@@ -150,7 +150,7 @@ Run `python3 tools/model_view.py`; the guide is `view/index.html`. It reads the 
 
 <p align="center">
   Put your own AI to work across the business.<br>
-  <a href="https://www.leanos.tech/#pricing?src=atlas-readme">LeanOS founding tier</a>
+  <a href="https://www.leanos.tech/?src=atlas-readme#pricing">LeanOS founding tier</a>
 </p>
 
 <p align="center">
