@@ -18,7 +18,18 @@ Ask your agent for the first result:
 claude "Read AGENTS.md. Our buyers are comparing us with two competitors. What content could help them decide?"
 ```
 
-**Example output:** [input: which run to show — screenshot of its HTML result, linked to the full result]
+**Example output** (LeanOS's own content run):
+
+```text
+artifacts/leanos-content-possibilities-2026-12-01-r2/
+├── possibilities.html     ← opens when the run finishes: 534 steps, 29 routes, 0 findings
+├── possibilities.json
+├── possibilities.xlsx
+├── summary.md
+├── routes.json
+├── request.json
+└── work-result.md
+```
 
 ---
 
