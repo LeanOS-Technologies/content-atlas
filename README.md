@@ -1,15 +1,27 @@
 <h1 align="center">Content with a route.</h1>
 
 <p align="center">
-  A professional content model your own AI can read.<br>
-  See what could serve your audience, where it could reach them, and how one piece could lead to the next.
+  A professional content model your own AI can read: what could serve your audience, where it could reach them, and how one piece could lead to the next.
 </p>
 
-<p align="center">
-  <a href="#start">Start here</a> &nbsp; / &nbsp;
-  <a href="#three-ways-in">Explore the skills</a> &nbsp; / &nbsp;
-  <a href="#inside-the-atlas">Look inside</a>
-</p>
+## Start
+
+Install the atlas:
+
+```sh
+git clone https://github.com/LeanOS-Technologies/content-atlas.git && cd content-atlas && python3 -m pip install openpyxl
+```
+
+Then ask your agent for the first result:
+
+```sh
+claude "Read AGENTS.md. Our buyers are comparing us with two competitors. What content could help them decide?"
+```
+
+Your agent explains the content possibilities and writes them, with their checked routes, to `artifacts/<name>/`. With Codex, run the same request with `codex`; in Cursor, paste it into the agent chat. You need Python 3.10 or later.
+
+> [!TIP]
+> **Delete this README after cloning.** It is the GitHub marketing page, not part of the Content Atlas model. Your agent starts at [AGENTS.md](AGENTS.md); [PROFILE.md](PROFILE.md) explains the capability. Keep [LICENSE](LICENSE).
 
 ---
 
@@ -27,22 +39,6 @@ Programs enumerate what the declared model holds for your question and check the
 | [What do we already have?](.claude/skills/map-existing-content/SKILL.md) | Placements, coverage and mismatches, with the possibilities that start from existing pieces. |
 | [Show me this part.](.claude/skills/filter-possibilities/SKILL.md) | A narrower result by channel, format, ownership, audience or fit, with the original kept. |
 
-## Start
-
-Bring an agent that reads `.claude/skills` or `.agents/skills`, such as Claude Code, Codex or Cursor, and Python 3.10 or later.
-
-```sh
-git clone https://github.com/LeanOS-Technologies/content-atlas.git
-cd content-atlas
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install openpyxl
-```
-
-Open your coding agent in the cloned folder and ask:
-
-> Read AGENTS.md. Our buyers are comparing us with two competitors. What content could help them decide?
-
 <details>
 <summary><strong>More prompt examples</strong></summary>
 
@@ -55,11 +51,6 @@ Open your coding agent in the cloned folder and ask:
 > From the result we just explored, show only written formats on channels we own. Keep the full result so I can return to it.
 
 </details>
-
-<!-- Presentation-only files -->
-
-> [!TIP]
-> **Delete this README after cloning.** It is the GitHub marketing page, not part of the Content Atlas model. Your agent starts at [AGENTS.md](AGENTS.md); [PROFILE.md](PROFILE.md) explains the capability. Keep [LICENSE](LICENSE).
 
 ## A result you can inspect and reuse
 
@@ -82,7 +73,7 @@ python tools/possibilities.py resolve contracts/examples/b2b-decision.resolve.js
 python tools/possibilities.py export-xlsx artifacts/b2b-decision
 ```
 
-The final export reads the saved JSON without recomputing possibilities or route checks. Existing commands produce a workbook by default. JSON-only operations use Python's standard library; workbook rendering and workbook checks require `openpyxl`.
+The final export reads the saved JSON without recomputing possibilities or route checks. Existing commands produce a workbook by default.
 
 </details>
 
@@ -118,27 +109,46 @@ Fit grades describe declared relationships. They do not certify audience respons
 
 </details>
 
+<details>
+<summary><strong>Install into a virtual environment</strong></summary>
+
+If `pip` refuses with `externally-managed-environment`, install `openpyxl` inside the clone instead, and open your agent in the activated shell:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install openpyxl
+```
+
+JSON-only operations use Python's standard library; the workbook needs `openpyxl`.
+
+</details>
+
+<details>
+<summary><strong>Open the readable HTML result</strong></summary>
+
+After final checks:
+
+```sh
+python3 tools/possibilities.py export-html artifacts/<name> --open
+```
+
+The reader is one self-contained HTML file with its data, styles, scripts and fonts; it opens locally without a server or internet connection. If no browser is available, the command keeps the file and prints its path. The reader does not accept a decision, upgrade evidence or publish anything.
+
+</details>
+
+<details>
+<summary><strong>Generate the tool guide</strong></summary>
+
+Run `python3 tools/model_view.py`; the guide is `view/index.html`. It reads the saved definitions and runs no venture work.
+
+</details>
+
 ---
 
 <p align="center">
   <strong>The whole atlas. Free under MIT.</strong><br>
   Use it for your ventures and client work. Copy, change and share it.<br>
   The work you produce with it is yours. <a href="LICENSE">Read the licence</a>.<br><br>
-  Built by <a href="https://www.leanos.tech/">LeanOS</a> · Operating with AI
+  Built by <a href="https://www.leanos.tech/?src=gh-content-atlas">LeanOS</a> · Operating with AI
 </p>
-
-## Readable HTML results
-
-Final delivery includes a self-contained HTML reader with product-specific ways to explore the result, inspect its grounds and follow relationships. It includes its data, styles, scripts and required fonts, and opens locally without a server or internet connection. Existing native outputs remain available.
-
-From the installed product root, after final checks:
-
-```sh
-python3 tools/possibilities.py export-html RESULT --open
-```
-
-Use the saved result folder for `RESULT` or the current native document directory for `STATE_DIRECTORY`. Intermediate exports omit `--open`; final delivery opens once. If a browser is unavailable, the command keeps the complete HTML and reports its path. The reader does not accept a decision, upgrade evidence or publish anything. Bundled reader assets and font licences are included with the product.
-
-## Tool guide
-
-The tool guide explains the product’s mechanics using the same design language as its result reader. From the installed product root, run `python3 tools/model_view.py`; the generated guide is `view/index.html`. Generating the guide reads saved definitions and does not run venture work.
