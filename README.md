@@ -165,8 +165,8 @@ Run `python3 tools/model_view.py`; the guide is `view/index.html`. It reads the 
 </p>
 
 <p align="center">
-  <strong>The whole atlas. Free for personal use and inside your own business.</strong><br>
-  You may not sell it, repackage it for sale, offer it as a service or include it in a paid product.<br>
+  <strong>The whole atlas. Free for your own business and client work.</strong><br>
+  You may not resell it, offer it through a paid marketplace or service, or include it in a paid product.<br>
   The work you produce with it is yours. <a href="LICENSE">Read the licence</a>.<br><br>
   Built by <a href="https://www.leanos.tech/?src=gh-content-atlas">LeanOS</a> · Operating with AI
 </p>
